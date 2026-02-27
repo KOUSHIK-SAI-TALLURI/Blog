@@ -1,0 +1,12 @@
+package com.example.blog;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+import java.util.Optional;
+
+public interface LikeRepository extends JpaRepository<Like, Long> {
+    List<Like> findByBlogId(Long blogId);
+    Optional<Like> findByBlogIdAndUserId(Long blogId, Long userId);
+    long countByBlogId(Long blogId);
+    void deleteByBlogId(Long blogId);
+}
